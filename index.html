@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jude F. Alayon — Quality Analyst and Audio Designer</title>
+<meta name="description" content="Portfolio of Jude F. Alayon: game audio, QA testing, and video editing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== EDIT COLORS HERE ===== */
+:root{
+  --bg:#0a0d14; --panel:#121722; --panel2:#1a2030; --ink:#eef0f6;
+  --mute:#9ba3b4; --acc:#ff5a2c; --accink:#14090a; --line:#252c3b;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#f5f6fa; --panel:#ffffff; --panel2:#eceff5; --ink:#161a24;
+    --mute:#566074; --acc:#d93a10; --accink:#ffffff; --line:#d9deea;
+  }
+}
+/* ===== END COLORS ===== */
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;line-height:1.6;display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+
+/* Sidebar */
+.side{position:sticky;top:0;height:100vh;background:var(--panel);border-right:1px solid var(--line);padding:2rem 1.5rem;display:flex;flex-direction:column;gap:1.75rem}
+.brand{text-decoration:none;font-weight:800;font-size:1.6rem;line-height:1.1;letter-spacing:-.02em;display:block}
+.brand span{display:block;color:var(--acc)}
+.role{color:var(--mute);font-size:.9rem;margin-top:.6rem}
+.nav{display:flex;flex-direction:column;gap:.25rem}
+.nav a{text-decoration:none;color:var(--mute);font-weight:500;padding:.6rem .85rem;border-radius:10px;transition:background .2s,color .2s}
+.nav a:hover{background:var(--panel2);color:var(--ink)}
+.mail{margin-top:auto;color:var(--mute);font-size:.85rem;overflow-wrap:anywhere;text-decoration:none}
+.mail:hover{color:var(--acc)}
+
+/* Main */
+main{max-width:60rem;width:100%;padding:4rem clamp(1.25rem,4vw,3.5rem) 2rem}
+section{padding:3rem 0}
+.hero{padding-top:1rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.8rem);font-weight:800;letter-spacing:-.035em;line-height:1.02;max-width:14ch}
+.bio{color:var(--mute);max-width:38rem;margin-top:1.5rem;font-size:1.05rem}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:.85rem 1.4rem;border-radius:10px;border:1px solid var(--acc);transition:background .2s,color .2s}
+.btn.fill{background:var(--acc);color:var(--accink)}
+.btn.fill:hover{opacity:.9}
+.btn.line{color:var(--ink);border-color:var(--line)}
+.btn.line:hover{border-color:var(--acc);color:var(--acc)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;margin-top:2.5rem;background:var(--panel)}
+.strip>div{padding:1.1rem 1.25rem;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:.2rem}
+.strip>div:first-child{border-left:0}
+.strip small{color:var(--mute);font-size:.78rem}
+.strip b.n{color:var(--acc);font-weight:800}
+.stats{display:flex;gap:3rem;margin-top:2rem;flex-wrap:wrap}
+.stats strong{display:block;font-size:2.6rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.stats span{color:var(--mute);font-size:.9rem}
+
+.label{color:var(--acc);font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.75rem}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;max-width:20ch}
+.sub{color:var(--mute);margin-top:1rem;max-width:38rem}
+
+/* Filters */
+.filters{display:inline-flex;flex-wrap:wrap;gap:.25rem;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.3rem;margin:2rem 0 1.5rem}
+.filters button{font:inherit;font-weight:500;font-size:.9rem;color:var(--mute);background:none;border:0;border-radius:10px;padding:.55rem 1rem;cursor:pointer;transition:background .2s,color .2s}
+.filters button:hover{color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--acc);color:var(--accink);font-weight:700}
+
+/* Projects */
+#list{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+details[hidden]{display:none}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.5rem minmax(0,1fr) minmax(0,12rem);gap:1rem;padding:1.4rem .25rem;align-items:start}
+summary::-webkit-details-marker{display:none}
+.num{color:var(--mute);font-weight:500;font-size:.9rem;padding-top:.2rem}
+.badge{display:inline-block;color:var(--acc);border:1px solid var(--acc);border-radius:999px;font-size:.72rem;font-weight:700;padding:.1rem .6rem;margin-bottom:.4rem}
+.title{display:block;font-size:1.25rem;font-weight:700;letter-spacing:-.01em;line-height:1.3;transition:color .2s}
+summary:hover .title{color:var(--acc)}
+.desc{display:block;color:var(--mute);font-size:.93rem;margin-top:.35rem}
+.meta{text-align:right;font-size:.9rem}
+.meta em{display:block;font-style:normal;color:var(--mute);font-size:.82rem;margin-top:.2rem}
+.body{padding:0 .25rem 1.75rem 3.5rem}
+.panel{background:var(--panel);border-left:4px solid var(--acc);border-radius:0 12px 12px 0;padding:1.25rem 1.5rem;color:var(--mute)}
+.media{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:1.25rem;align-items:flex-start}
+figure{margin:0}
+figure img{border-radius:12px;border:1px solid var(--line);max-width:100%;width:22rem}
+figure video{border-radius:12px;border:1px solid var(--line);aspect-ratio:9/16;width:12rem;max-width:100%;background:var(--panel2)}
+.shots{display:flex;gap:1rem;overflow-x:auto;width:100%;padding-bottom:.5rem}
+.shots figure{flex:0 0 auto}
+.shots img{width:10rem;aspect-ratio:9/20}
+.shots.wide{flex-wrap:wrap;overflow:visible}
+.shots.wide img{width:22rem;aspect-ratio:auto}
+.docs{margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap}
+.tracks{display:grid;gap:1rem;margin-top:1.25rem;max-width:28rem}
+.tracks audio{width:100%;color-scheme:dark light}
+.tracks figcaption.tt{color:var(--ink);font-weight:500;font-size:.9rem;margin:0 0 .4rem}
+figcaption{color:var(--mute);font-size:.8rem;margin-top:.5rem}
+
+/* Creative direction */
+.copy p{color:var(--mute);margin-top:1rem;max-width:38rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.5rem}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;color:var(--acc);font-size:2.4rem;font-weight:800;line-height:1;margin-bottom:1rem}
+.steps h3{font-size:1.1rem;font-weight:700}
+.steps p{color:var(--mute);font-size:.93rem;margin-top:.5rem}
+
+/* Contact */
+.contact{background:var(--acc);color:var(--accink);border-radius:24px;padding:clamp(2rem,5vw,3.5rem)}
+.contact .label{color:var(--accink);opacity:1}
+.contact h2{max-width:16ch}
+.contact p.sub{color:var(--accink);max-width:34rem}
+.contact a.mailbtn{display:inline-block;margin-top:1.75rem;background:var(--accink);color:var(--acc);font-weight:700;text-decoration:none;padding:.9rem 1.4rem;border-radius:10px;overflow-wrap:anywhere}
+.contact a.mailbtn:focus-visible{outline-color:var(--accink);outline-offset:4px}
+footer{color:var(--mute);font-size:.85rem;padding:2rem 0 1rem}
+
+/* Responsive */
+@media (max-width:900px){
+  body{display:block}
+  .side{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-right:0;border-bottom:1px solid var(--line);gap:1rem;flex-wrap:wrap}
+  .brand{font-size:1.15rem}
+  .brand span{display:inline;margin-left:.3em}
+  .role,.mail{display:none}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:0}
+  .nav a{padding:.45rem .6rem;font-size:.9rem}
+  main{padding-top:2.5rem}
+}
+@media (max-width:700px){
+  .strip{grid-template-columns:1fr}
+  .strip>div{border-left:0;border-top:1px solid var(--line)}
+  .strip>div:first-child{border-top:0}
+  .steps{grid-template-columns:1fr}
+  summary{grid-template-columns:2rem minmax(0,1fr)}
+  .meta{grid-column:2;text-align:left}
+  .body{padding-left:.25rem}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="side">
+  <div>
+    <a class="brand" href="#intro">Jude F. <span>Alayon</span></a>
+    <p class="role">Quality Analyst and Audio Designer</p>
+  </div>
+  <nav class="nav" aria-label="Primary">
+    <a href="#intro">Intro</a>
+    <a href="#work">Selected work</a>
+    <a href="#direction">Creative direction</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="mail" href="mailto:bsemc.alayonjf@gmail.com">bsemc.alayonjf@gmail.com</a>
+</header>
+
+<main>
+  <section class="hero" id="intro" aria-labelledby="h-hero">
+    <h1 id="h-hero">Shaping every sound, testing every detail.</h1>
+    <p class="bio">I’m Jude F. Alayon, an Entertainment and Multimedia Computing student with roots in Audio Design and Quality Analysis. From crafting immersive audio to ensuring bug-free builds, I focus on quality at every step and I’m now bringing that same eye for detail into video editing.</p>
+    <div class="btns">
+      <a class="btn fill" href="#work">Explore selected work</a>
+      <a class="btn line" href="#contact">Let’s collaborate</a>
+    </div>
+    <div class="strip">
+      <div><small>Current focus</small><span>craft sound → shape mood</span></div>
+      <div><span>test → refine → ship</span></div>
+      <div><span><b class="n">next:</b> cut → edit → story</span></div>
+    </div>
+    <div class="stats">
+      <div><strong id="stat-works">5</strong><span>audio &amp; qa works</span></div>
+      <div><strong id="stat-reels">1</strong><span>video &amp; sound reels</span></div>
+    </div>
+  </section>
+
+  <section id="work" aria-labelledby="h-work">
+    <p class="label">Selected work</p>
+    <h2 id="h-work">Projects shaped by sound &amp; precision.</h2>
+    <p class="sub">Click any project to explore my audio work, QA testing process, video edits, and tools behind it.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" data-f="all" aria-pressed="true">All projects</button>
+      <button type="button" data-f="apps" aria-pressed="false">Games &amp; Apps</button>
+      <button type="button" data-f="sound" aria-pressed="false">Sound &amp; Reels</button>
+      <button type="button" data-f="sys" aria-pressed="false">Systems</button>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section id="direction" class="copy" aria-labelledby="h-dir">
+    <p class="label">Creative direction</p>
+    <h2 id="h-dir">From raw cues to a polished experience.</h2>
+    <p>My work is grounded in structured thinking: set a clear mood or goal, build and test what was made, and refine the details until it works smoothly. That same discipline guides how I approach video editing.</p>
+    <p>I bring an audio designer’s ear for atmosphere and feedback, a quality analyst’s eye for edge cases, and a habit of careful iteration.</p>
+    <ol class="steps">
+      <li><h3>Frame the mood and goal</h3><p>Define the scene, emotion, action, and what the sound, edit, or build needs to communicate.</p></li>
+      <li><h3>Build with intent</h3><p>Shape sound effects, level pacing, or video cuts using clear cues that support the story and interaction.</p></li>
+      <li><h3>Test, catch flaws, and refine</h3><p>Listen closely, test real interactions, spot rough transitions or bugs, and polish every detail before release.</p></li>
+    </ol>
+  </section>
+
+  <section id="contact" aria-labelledby="h-contact">
+    <div class="contact">
+      <p class="label">Let’s make something</p>
+      <h2 id="h-contact">Have a project in mind?</h2>
+      <p class="sub">I’m open to game audio, QA testing, video editing, and interactive media projects.</p>
+      <a class="mailbtn" href="mailto:bsemc.alayonjf@gmail.com">bsemc.alayonjf@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>© 2026 Jude F. Alayon</footer>
+</main>
+
+<script>
+/* ===== EDIT PROJECTS HERE =====
+   Hero stats count themselves: "audio & qa works" = projects tagged sound or sys, "video & sound reels" = projects with reel:true.
+   tags: any of "apps", "sound", "sys" (controls which filter tabs show the row)
+   status: optional. media: optional { img, imgAlt, imgCap, video, poster, vidCap, vidRatio (default "9/16"), audio:[{src,title}], docs:[{src,title}] (PDF link), imgs:[{src,alt,cap}] (gallery; wide:true for landscape shots) } */
+const projects = [
+  { tags:["apps"], cat:"Mobile Application", title:"Chord+",
+    short:"A beginner-friendly mobile app offering song chords, lyrics, and self-paced guitar tutorials.",
+    role:"Project Manager & UI/UX Designer", status:"",
+    full:"Chord+ is a mobile application designed to make learning the guitar accessible, self-paced, and engaging for beginners. It brings together song chords, lyrics, and foundational tutorials in one intuitive platform—allowing new learners to start playing even without prior musical background or formal instruction.",
+    media:{ wide:true,
+            imgs:[ { src:"media/cp-framework.webp", alt:"Chord+ conceptual framework: inputs, RAD process, outputs, and a feedback loop", cap:"Conceptual framework" },
+                   { src:"media/cp-usecase.webp", alt:"Chord+ use-case diagram: a user logs in, views chords, practices, enables features, and accesses tutorials, connected to a database", cap:"Use-case diagram" },
+                   { src:"media/cp-vtoc.webp", alt:"Chord+ visual table of contents: start, loading screen, log in, menu, then song list, tutorials, and settings", cap:"Visual table of contents" } ],
+            docs:[ { src:"media/chord-plus-documentation.pdf", title:"Read the full documentation (PDF)" } ] } },
+  { tags:["apps","sound"], cat:"Game Development", title:"Arena of Atoms",
+    short:"A desktop educational game built in Unity—designed sound effects and audio cues to support gameplay and learning.",
+    role:"Audio Designer", status:"",
+    full:"Arena of Atoms is a desktop educational game developed in Unity. As the Audio Designer, I crafted sound effects and interactive audio cues that reinforce player actions, elevate the game’s atmosphere, and keep the learning experience engaging.",
+    media:{ img:"media/arena-title.webp", imgAlt:"Title screen of Elemental Beast: Arena of Atoms", imgCap:"Title screen",
+            video:"media/arena-playtest.mp4", poster:"media/arena-poster.webp", vidCap:"Playtest footage",
+            audio:[ { src:"media/arena-start-screen.mp3", title:"Start screen audio" },
+                    { src:"media/arena-battle-bgm.mp3", title:"Battle BGM" } ] } },
+  { tags:["apps","sys"], cat:"Mobile Application", title:"AcadTrack CCSJDM",
+    short:"A QR-based mobile attendance app for CCSJDM designed with offline capability for better accessibility.",
+    role:"QA & Programmer", status:"",
+    full:"AcadTrack CCSJDM is a mobile application that streamlines student attendance tracking through QR code scanning. Built to modernize existing attendance workflows, it is designed to work even without an internet connection for stronger accessibility. In this project, I handled programming tasks and quality assurance testing to help ensure reliable scanning, smooth app flow, and dependable performance.",
+    media:{ video:"media/at-demo.mp4", poster:"media/at-poster.webp", vidCap:"App walkthrough", vidRatio:"9/20",
+            imgs:[ { src:"media/at-student.webp", alt:"AcadTrack Attendance Hub student dashboard showing section BSEMC-3B and an attendance summary of 12 days present and 1 day absent", cap:"Student dashboard" },
+                   { src:"media/at-professor.webp", alt:"AcadTrack Attendance Hub professor dashboard showing section BSEMC-3B and Class Session #1 marked completed", cap:"Professor dashboard" } ] } },
+  { tags:["apps","sound"], cat:"Game Development · In Progress", title:"Scam or Safe",
+    short:"An interactive decision-based game currently in development—designing level pacing and audio cues to heighten tension and feedback.",
+    role:"Audio Designer & Level Designer", status:"2026 · Ongoing",
+    full:"Scam or Safe is an interactive game currently in active development that challenges players to spot red flags and make split-second decisions. Serving as both Audio Designer and Level Designer, I structure level progression and pacing while crafting sound effects and audio cues that build tension, reinforce player choices, and keep each scenario engaging.",
+    media:{ img:"media/sos-title.webp", imgAlt:"Title screen of Scam or Safe showing the main menu with Maglaro, Mga Chapter, Setting, and Exit buttons", imgCap:"Title screen",
+            audio:[ { src:"media/sos-map-bgm.mp3", title:"Map BGM" } ] } },
+  { tags:["apps","sys"], cat:"Mobile Application", title:"Project Tracker",
+    short:"A mobile productivity app for organizing projects and managing tasks through a clean, structured workflow.",
+    role:"UI/UX Designer", status:"",
+    full:"Project Tracker is a mobile application built to help users organize projects and monitor task progress in one place. Focusing on UI/UX design, I structured the core user flow—from sign-in and project overview lists down to detailed project views and an interactive task board—keeping navigation intuitive and clutter-free.",
+    media:{ video:"media/pt-demo.mp4", poster:"media/pt-poster.webp", vidCap:"App walkthrough",
+            imgs:[ { src:"media/pt-login.webp", alt:"Project Tracker sign-in screen with email and password fields", cap:"Sign in" },
+                   { src:"media/pt-projects.webp", alt:"My Projects screen with Create project and Join project buttons", cap:"My Projects" },
+                   { src:"media/pt-create.webp", alt:"Create a project dialog with project type suggestions", cap:"Create a project" },
+                   { src:"media/pt-team.webp", alt:"Project tab showing invite code, teammates, and shared resources", cap:"Project tab" },
+                   { src:"media/pt-board.webp", alt:"Task board with To do, In progress, For review, and Done filters", cap:"Task board" } ] } },
+  { tags:["apps","sound"], cat:"Mobile Game", title:"CapStrike",
+    short:"A fast-paced 2v2 local Wi-Fi arcade sports game featuring two-minute matches across distinct arena layouts.",
+    role:"Audio Designer", status:"",
+    full:"CapStrike is a fast-paced 2v2 mobile arcade sports game where four players connect over the same Wi-Fi network to pass, shoot, and defend in two-minute matches. The game features contrasting arena designs—from the spacious Open Arena built for wide passing plays to the tighter Narrow Court that emphasizes quick reactions and midfield interceptions. As the Audio Designer, I crafted punchy sound effects and dynamic audio cues that amplify the arcade energy, match urgency, and on-court actions.",
+    media:{ wide:true,
+            imgs:[ { src:"media/cs-menu.webp", alt:"CapStrike start menu with Play, Settings, and Quit buttons between a blue and an orange side", cap:"Start menu" },
+                   { src:"media/cs-gameplay.webp", alt:"CapStrike gameplay on a green pitch with two blue and two orange players, a scoreboard timer, and Pass, Tackle, and Shoot buttons", cap:"Gameplay" } ],
+            audio:[ { src:"media/cs-start-menu.mp3", title:"Start menu audio" },
+                    { src:"media/cs-gameplay.mp3", title:"Gameplay audio" } ] } },
+  { tags:["sys"], cat:"QA Internship · Web Testing", title:"Web Application QA — TechNavyPhil Software Company",
+    short:"Performed functional and UI web testing during my internship—validating user flows, logging bugs, and verifying fixes before release.",
+    role:"Quality Analyst Intern", status:"Internship / 2026",
+    full:"During my internship as a Quality Analyst, I focused on web testing across application features and user flows. I executed test cases, checked UI responsiveness and edge cases, documented clear bug reports, and collaborated with the team to verify fixes and maintain build quality." },
+  { tags:["sound"], reel:true, cat:"Multimedia · Video & Poster", title:"Church Multimedia — Video & Poster Design",
+    short:"Edited event/service videos and designed promotional posters for church activities with clear pacing and readable visual hierarchy.",
+    role:"Video Editor & Graphic Designer", status:"Ongoing",
+    full:"As a multimedia team member in our church, I edit videos and design posters for events, announcements, and services. I focus on clean pacing, clear audio balance, and legible typography so visuals communicate quickly and effectively across screens and social posts." }
+];
+/* ===== END PROJECTS ===== */
+
+const list = document.getElementById("list");
+const pad = n => String(n + 1).padStart(2, "0");
+
+projects.forEach((p, i) => {
+  const d = document.createElement("details");
+  d.dataset.tags = p.tags.join(" ");
+  let media = "";
+  if (p.media) {
+    media = '<div class="media">' +
+      (p.media.img ? `<figure><img src="${p.media.img}" alt="${p.media.imgAlt || ""}" loading="lazy"><figcaption>${p.media.imgCap || ""}</figcaption></figure>` : "") +
+      (p.media.imgs ? '<div class="shots' + (p.media.wide ? ' wide' : '') + '">' + p.media.imgs.map(m => `<figure><img src="${m.src}" alt="${m.alt}" loading="lazy"><figcaption>${m.cap}</figcaption></figure>`).join("") + "</div>" : "") +
+      (p.media.video ? `<figure><video controls playsinline preload="metadata" style="aspect-ratio:${p.media.vidRatio || '9/16'}" poster="${p.media.poster || ""}" src="${p.media.video}"></video><figcaption>${p.media.vidCap || ""}</figcaption></figure>` : "") +
+      "</div>" +
+      (p.media.docs ? '<div class="docs">' + p.media.docs.map(d => `<a class="btn line" href="${d.src}" target="_blank" rel="noopener">${d.title}</a>`).join("") + "</div>" : "") +
+      (p.media.audio ? '<div class="tracks">' + p.media.audio.map(a =>
+        `<figure><figcaption class="tt">${a.title}</figcaption><audio controls preload="none" src="${a.src}"></audio></figure>`).join("") + "</div>" : "");
+  }
+  d.innerHTML =
+    `<summary><span class="num">${pad(i)}</span>` +
+    `<span><span class="badge">${p.cat}</span><span class="title">${p.title}</span><span class="desc">${p.short}</span></span>` +
+    `<span class="meta">${p.role}${p.status ? `<em>${p.status}</em>` : ""}</span></summary>` +
+    `<div class="body"><div class="panel">${p.full}</div>${media}</div>`;
+  list.appendChild(d);
+});
+
+/* Hero stats: counted from the projects array */
+const isReel = p => p.reel === true;
+document.getElementById("stat-reels").textContent = projects.filter(isReel).length;
+document.getElementById("stat-works").textContent = projects.filter(p => !isReel(p) && (p.tags.includes("sound") || p.tags.includes("sys"))).length;
+
+const btns = document.querySelectorAll(".filters button");
+btns.forEach(b => b.addEventListener("click", () => {
+  btns.forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.f;
+  list.querySelectorAll("details").forEach(d => {
+    d.hidden = !(f === "all" || d.dataset.tags.split(" ").includes(f));
+  });
+}));
+</script>
+</body>
+</html>
