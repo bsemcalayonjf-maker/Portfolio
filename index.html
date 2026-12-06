@@ -118,7 +118,13 @@ figcaption{color:var(--mute);font-size:.8rem;margin-top:.5rem}
 .contact p.sub{color:var(--accink);max-width:34rem}
 .contact a.mailbtn{display:inline-block;margin-top:1.75rem;background:var(--accink);color:var(--acc);font-weight:700;text-decoration:none;padding:.9rem 1.4rem;border-radius:10px;overflow-wrap:anywhere}
 .contact a.mailbtn:focus-visible{outline-color:var(--accink);outline-offset:4px}
-footer{color:var(--mute);font-size:.85rem;padding:2rem 0 1rem}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem;margin-top:2rem;padding:.85rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--mute);font-size:.85rem}
+.foot-r{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.1rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--panel2);border-radius:8px;padding:.3rem .65rem}
+.chip svg{width:.95rem;height:.95rem;flex:none}
+.chip b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.foot a{color:var(--acc);text-underline-offset:3px}
+.foot a:hover{color:var(--ink)}
 
 /* Responsive */
 @media (max-width:900px){
@@ -225,7 +231,15 @@ footer{color:var(--mute);font-size:.85rem;padding:2rem 0 1rem}
     </div>
   </section>
 
-  <footer>© 2026 Jude F. Alayon</footer>
+  <footer class="foot">
+    <span>© 2026 Jude F. Alayon</span>
+    <div class="foot-r">
+      <span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.5V8l2.5 1.5"/></svg>Active time <b id="active">0:00:00</b></span>
+      <a id="lnk-gh" href="#" target="_blank" rel="noopener">GitHub</a>
+      <a id="lnk-li" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+      <a href="#intro">Back to top ↑</a>
+    </div>
+  </footer>
 </main>
 
 <script>
@@ -290,7 +304,8 @@ const projects = [
   { tags:["sound"], reel:true, cat:"Multimedia · Video & Poster", title:"Church Multimedia — Video & Poster Design",
     short:"Edited event/service videos and designed promotional posters for church activities with clear pacing and readable visual hierarchy.",
     role:"Video Editor & Graphic Designer", status:"Ongoing",
-    full:"As a multimedia team member in our church, I edit videos and design posters for events, announcements, and services. I focus on clean pacing, clear audio balance, and legible typography so visuals communicate quickly and effectively across screens and social posts." }
+    full:"As a multimedia team member in our church, I edit videos and design posters for events, announcements, and services. I focus on clean pacing, clear audio balance, and legible typography so visuals communicate quickly and effectively across screens and social posts.",
+    media:{ video:"church-reel.mp4", poster:"church-poster.webp", vidCap:"Video edit sample", vidRatio:"9/20" } }
 ];
 /* ===== END PROJECTS ===== */
 
@@ -332,6 +347,25 @@ btns.forEach(b => b.addEventListener("click", () => {
     d.hidden = !(f === "all" || d.dataset.tags.split(" ").includes(f));
   });
 }));
+
+/* ===== EDIT FOOTER LINKS HERE (leave a link empty to hide it) ===== */
+const LINKS = { github: "https://github.com/bsemcalayonjf-maker", linkedin: "" };
+/* ===== END FOOTER LINKS ===== */
+[["lnk-gh", LINKS.github], ["lnk-li", LINKS.linkedin]].forEach(([id, url]) => {
+  const a = document.getElementById(id);
+  if (url) { a.href = url; a.hidden = false; } else { a.hidden = true; }
+});
+
+/* Active time: counts only while this tab is visible */
+let activeMs = 0, since = document.hidden ? null : Date.now();
+const activeEl = document.getElementById("active");
+const fmt = ms => { const t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = t % 60;
+  return h + ":" + String(m).padStart(2, "0") + ":" + String(x).padStart(2, "0"); };
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { if (since) { activeMs += Date.now() - since; since = null; } }
+  else since = Date.now();
+});
+setInterval(() => { activeEl.textContent = fmt(activeMs + (since ? Date.now() - since : 0)); }, 1000);
 </script>
 </body>
 </html>
