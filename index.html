@@ -23,9 +23,10 @@
 /* ===== END COLORS ===== */
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:400;line-height:1.6;display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100vh;overflow-x:hidden}
 img,video{max-width:100%;display:block}
+button,.btn,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 h1,h2,h3,p{margin:0}
@@ -90,7 +91,7 @@ summary:hover .title{color:var(--acc)}
 .media{display:flex;flex-wrap:wrap;gap:1.25rem;margin-top:1.25rem;align-items:flex-start}
 figure{margin:0}
 figure img{border-radius:12px;border:1px solid var(--line);max-width:100%;width:min(22rem,100%)}
-figure video{border-radius:12px;border:1px solid var(--line);aspect-ratio:9/16;width:12rem;max-width:100%;background:var(--panel2)}
+figure video{border-radius:12px;border:1px solid var(--line);aspect-ratio:9/16;width:min(14rem,100%);max-width:100%;background:var(--panel2)}
 .shots{display:flex;gap:1rem;overflow-x:auto;width:100%;padding-bottom:.5rem}
 .shots figure{flex:0 0 auto}
 .shots img{width:10rem;aspect-ratio:9/20}
@@ -138,14 +139,22 @@ figcaption{color:var(--mute);font-size:.8rem;margin-top:.5rem}
   main{padding-top:2.5rem}
 }
 @media (max-width:520px){
-  .side{flex-direction:column;align-items:flex-start;gap:.5rem;padding:.9rem 1.25rem .5rem}
-  .nav{width:100%;flex-wrap:nowrap;justify-content:space-between;overflow-x:auto;margin:0 -.4rem;padding-right:.8rem;scrollbar-width:none}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{white-space:nowrap;padding:.45rem .4rem;font-size:.76rem}
-  main{padding-top:1.75rem}
-  .filters{display:flex;width:100%}
-  .filters button{flex:1 1 auto;padding:.55rem .6rem}
+  .side{flex-direction:column;align-items:stretch;gap:.75rem;padding:.9rem 1.25rem 1rem}
+  .nav{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+  .nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .5rem;background:var(--panel2);color:var(--ink);border-radius:10px;font-size:.9rem;text-align:center}
+  main{padding-top:1.5rem;padding-bottom:1.25rem}
+  section{padding:2rem 0}
+  .hero{padding-top:.5rem}
+  .btns{flex-direction:column}
+  .btn{text-align:center;padding:.95rem 1.2rem}
+  .filters{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .filters button{min-height:44px;padding:.55rem .5rem}
   .stats{gap:2rem}
+  .panel{padding:1rem 1.1rem}
+  summary{padding:1.15rem 0}
+  .title{font-size:1.15rem}
+  .contact{border-radius:20px}
+  .foot{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:700px){
   .strip{grid-template-columns:1fr}
@@ -320,7 +329,7 @@ projects.forEach((p, i) => {
     media = '<div class="media">' +
       (p.media.img ? `<figure><img src="${p.media.img}" alt="${p.media.imgAlt || ""}" loading="lazy"><figcaption>${p.media.imgCap || ""}</figcaption></figure>` : "") +
       (p.media.imgs ? '<div class="shots' + (p.media.wide ? ' wide' : '') + '">' + p.media.imgs.map(m => `<figure><img src="${m.src}" alt="${m.alt}" loading="lazy"><figcaption>${m.cap}</figcaption></figure>`).join("") + "</div>" : "") +
-      (p.media.video ? `<figure><video controls playsinline preload="metadata" style="aspect-ratio:${p.media.vidRatio || '9/16'}" poster="${p.media.poster || ""}" src="${p.media.video}"></video><figcaption>${p.media.vidCap || ""}</figcaption></figure>` : "") +
+      (p.media.video ? `<figure><video controls playsinline preload="metadata" style="aspect-ratio:${p.media.vidRatio || '9/16'}" poster="${p.media.poster || ""}"><source src="${p.media.video}" type="video/mp4">Your browser can’t play this video.</video><figcaption>${p.media.vidCap || ""}</figcaption></figure>` : "") +
       "</div>" +
       (p.media.docs ? '<div class="docs">' + p.media.docs.map(d => `<a class="btn line" href="${d.src}" target="_blank" rel="noopener">${d.title}</a>`).join("") + "</div>" : "") +
       (p.media.audio ? '<div class="tracks">' + p.media.audio.map(a =>
@@ -349,7 +358,7 @@ btns.forEach(b => b.addEventListener("click", () => {
 }));
 
 /* ===== EDIT FOOTER LINKS HERE (leave a link empty to hide it) ===== */
-const LINKS = { github: "https://github.com/bsemcalayonjf-maker", linkedin: "" };
+const LINKS = { github: "https://github.com/bsemcalayonjf-maker", linkedin: "https://www.linkedin.com/in/alayonjude/" };
 /* ===== END FOOTER LINKS ===== */
 [["lnk-gh", LINKS.github], ["lnk-li", LINKS.linkedin]].forEach(([id, url]) => {
   const a = document.getElementById(id);
